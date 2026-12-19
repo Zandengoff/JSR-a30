@@ -1,0 +1,15 @@
+# Build outputs and local game data
+build/
+dist/
+data/
+*.apk
+*.obb
+*.log
+*.zip
+
+# Editor/OS files
+.DS_Store
+__pycache__/
+*.pyc
+*.swp
+*~
