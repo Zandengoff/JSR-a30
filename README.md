@@ -218,7 +218,5 @@ patch (`MainMenu` action 10 is never inserted).
 
 No game code, APK, OBB, library or commercial asset is included. This
 repository preserves existing notices and component licenses; it does not add
-a new license to the port's own modifications. In particular, parts derived
-from `ctw-a30` have an upstream with no license file and must not be
-redistributed without permission. Read [`NOTICE.md`](NOTICE.md) before copying
-or publishing anything from this repository.
+a new license to the port's own modifications. Read [`NOTICE.md`](NOTICE.md)
+before copying or publishing anything from this repository.
