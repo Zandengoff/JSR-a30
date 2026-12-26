@@ -8,6 +8,23 @@ This is an unofficial community port. It is not affiliated with, endorsed by,
 or supported by SEGA, Smilebit, or Nintendo.
 
 > [!IMPORTANT]
+> **AI Disclosure — this is a heavily AI-assisted port.**
+>
+> The A30 platform integration, build system and toolchain plumbing, Android
+> runtime shims, setup screen, port-specific C code, and this documentation
+> were produced largely with AI coding agents under human direction, review,
+> and hardware testing.
+>
+> AI-generated code can be incorrect, insecure, incomplete, or incompatible
+> with your device or setup. Treat this port as experimental. The human
+> maintainer is responsible for what is published here, but no warranty of any
+> kind is provided. Review the code before relying on it.
+>
+> This project is **not** endorsed by, affiliated with, or supported by SEGA,
+> Smilebit, or Nintendo. If you are not comfortable with AI-generated code,
+> do not use this port.
+
+> [!IMPORTANT]
 > **No game code, APK, OBB or commercial assets are included in this
 > repository.** You must supply your own legally obtained Jet Set Radio
 > Android 1.07 APK and OBB.
@@ -75,9 +92,10 @@ the Android 1.07 build.
 
 ### Steps
 
-1. Extract `Jet-Set-Radio-A30.zip` from this repository's **Releases**
-   page into `/mnt/SDCARD/Roms/A30PORTS/`. The package contains only the port
-   and its launcher, no game files.
+1. Extract `Jet-Set-Radio-A30.zip` from this repository's
+   [Releases](https://github.com/Zandengoff/JSR-a30/releases) page into
+   `/mnt/SDCARD/Roms/A30PORTS/`. The package contains only the port and its
+   launcher, no game files.
 2. Put your own `*.apk` and `*.obb` inside the `Jet Set Radio/` folder.
 3. Launch **Jet Set Radio** from **Games → Ports**.
 
