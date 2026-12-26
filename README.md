@@ -160,10 +160,7 @@ The port uses a single-stick, MOGA-style A30 layout:
 | Home / Esc | Exit |
 
 The stick is movement only; there is no manual camera-look control. Tap **X**
-to centre the camera. If the picture orientation is wrong, set
-`A30_ROTATE=90|0|180|270`, `A30_FLIP_X=1` or `A30_FLIP_Y=1` in the launcher.
-Set `A30_DEPTH24=0` to fall back to a 16-bit depth buffer if the Mali driver
-rejects the 24-bit attachment.
+to centre the camera.
 
 ## Audio
 
