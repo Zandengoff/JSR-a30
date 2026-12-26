@@ -162,34 +162,11 @@ The port uses a single-stick, MOGA-style A30 layout:
 The stick is movement only; there is no manual camera-look control. Tap **X**
 to centre the camera.
 
-## Audio
+## Technical details
 
-Background music, DJ talk and voice clips use the engine's OGG streams
-through an SDL2 audio device. The engine's SOSB one-shot path is not usable on
-this port, so skate, grind, jump and spray effects are decoded from the
-original SOSB banks and mixed by the host (`jsr_osb.c`). Stopping a voice
-through the engine's `sdShotStop` clears the matching host mixer voice.
-
-## Draw distance and shadows
-
-The launcher sets these defaults, all of which can be overridden:
-
-| Variable | Default | Effect |
-| --- | --- | --- |
-| `JSR_LOD_DIST` | `1000` | Patches the full 46-entry per-block `mip_model_distance` LOD table and the `ball_clip_far` far-clip table. |
-| `JSR_DRAW_DIST` | `3000` | Extends road/billboard/object/shadow texture mip distances. |
-| `JSR_SHADOWS` | `0` | Keeps `shadowsDisabled` pinned off (0), keeping the engine's shadow path enabled and stable instead of letting it toggle and pop. |
-
-## FPS and timing
-
-Every screen is paced by the same 30 Hz host clock: load, title, menus,
-cutscenes and gameplay. The port reports about 30 FPS in gameplay, stable
-after removing `glFinish` from the present path.
-
-FPS is diagnostic state, not an on-screen counter. It is written only to RAM
-at `/dev/shm/jsr_fps` (or `/tmp/jsr_fps` if `/dev/shm` is absent); nothing is
-written to the SD card or `/tmp/jsr.log` for FPS. Set `JSR_FPS=0` to disable
-it.
+Audio, draw distance and shadows, FPS and timing, video handling, build
+instructions and verification results are documented in
+[`docs/A30.md`](docs/A30.md).
 
 ## First-run artwork and menus
 
@@ -203,48 +180,6 @@ The first-run setup screen uses the same wordmark and the game's
 `CUSTOM/BACKGROUND1.PNG` graffiti mural, decoded directly from your OBB in
 RAM. The vendor's "More Games" title-menu item is removed by a small 1.07 code
 patch (`MainMenu` action 10 is never inserted).
-
-## Video
-
-The Android `Heritage` bonus clip is skipped: the host intercepts the
-`playVideo` request and calls `videoEnd` on the next frame. Engine-rendered
-story cutscenes are unaffected.
-
-## Build from source
-
-The port builds inside the shared `a30-toolchain:latest` Docker image (GCC
-13.3 ARM hard-float cross compiler). No game files are needed to build.
-
-```sh
-sh port/miyooa30/build.sh
-sh port/miyooa30/scripts/check-a30.sh
-sh port/miyooa30/scripts/package-a30.sh
-```
-
-Outputs are written to `port/miyooa30/build/a30/` (`jsr_a30` and `jsrsetup`)
-and the release zip to `port/miyooa30/dist/Jet-Set-Radio-A30.zip`. Build
-outputs and release archives are git-ignored.
-
-Full toolchain, image-input, host-gate and packaging details are in
-[`port/miyooa30/README.md`](port/miyooa30/README.md).
-
-## Status and verification
-
-The host gate and on-device checks passed as of December 2026:
-
-- Host: `jsr_a30` and `jsrsetup` link as ARM ELF32, require at most
-  `GLIBC_2.23`, do not link `libstdc++`, and the load-only QEMU test resolves
-  **0 unresolved imports**, runs constructors and finds **16/16** Java
-  methods.
-- Device: Mali-400 OpenGL ES 2.0 context, 640×480 offscreen target, rotated
-  presentation, JNI setup, 44.1 kHz audio and native pad input all came up.
-- First-run setup: the real launcher displayed the artwork, extracted the full
-  1.2 GB / 625-file tree in about three minutes, installed
-  `libjetsetradio.so`, removed the installers and booted the game into a
-  stage.
-
-Detailed history and current gates are in [`docs/STATUS.md`](docs/STATUS.md).
-On-device verification steps are in [`docs/DEVICE-TEST.md`](docs/DEVICE-TEST.md).
 
 ## Known limitations
 
